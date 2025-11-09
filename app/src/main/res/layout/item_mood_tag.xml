@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:padding="8dp"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/textViewEmoji"
+        android:text="😊"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/textViewMoodName"
+        android:text="Happy"
+        android:layout_marginStart="8dp"
+        android:textSize="16sp" />
+</LinearLayout>

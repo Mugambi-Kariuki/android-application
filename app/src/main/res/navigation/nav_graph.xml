@@ -1,0 +1,4 @@
+<fragment android:id="@+id/writeEntryFragment"
+    android:name="com.example.semesterproject.WriteEntryFragment"
+    android:label="Write Entry"
+    xmlns:android="http://schemas.android.com/apk/res/android" />
