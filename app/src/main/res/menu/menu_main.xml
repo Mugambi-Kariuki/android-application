@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<item
+    android:id="@+id/action_switch_mode"
+    android:title="Switch Mode" />
+<item
+    android:id="@+id/action_about"
+    android:title="About App" />
+<item
+    android:id="@+id/action_rate"
+    android:title="Rate App" />
+</menu>

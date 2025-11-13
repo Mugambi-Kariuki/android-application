@@ -1,7 +1,16 @@
 package com.example.semesterproject
 
+import androidx.lifecycle.LiveData
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+
 @Dao
 interface JournalDao {
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(journalEntry: JournalEntry)
 
@@ -17,4 +26,7 @@ interface JournalDao {
     @Query("SELECT * FROM journal_entries ORDER BY date DESC")
     fun getAllEntries(): LiveData<List<JournalEntry>>
 
+    // ✅ Search by content or mood
+    @Query("SELECT * FROM journal_entries WHERE content LIKE '%' || :query || '%' OR mood LIKE '%' || :query || '%' ORDER BY date DESC")
+    fun searchEntries(query: String): LiveData<List<JournalEntry>>
 }

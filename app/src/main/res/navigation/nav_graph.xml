@@ -1,4 +1,63 @@
-<fragment android:id="@+id/writeEntryFragment"
-    android:name="com.example.semesterproject.WriteEntryFragment"
-    android:label="Write Entry"
-    xmlns:android="http://schemas.android.com/apk/res/android" />
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/writeEntryFragment">
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.semesterproject.CalendarFragment"
+        android:label="Calendar"
+        tools:layout="@layout/fragment_calendar" >
+
+        <action
+            android:id="@+id/action_calendarFragment_to_writeEntryFragment"
+            app:destination="@id/writeEntryFragment">
+            <argument
+                android:name="selectedDate"
+                app:argType="string" />
+        </action>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/writeEntryFragment"
+        android:name="com.example.semesterproject.WriteEntryFragment"
+        android:label="Write Entry"
+        tools:layout="@layout/fragment_write_entry" >
+
+        <argument
+            android:name="selectedDate"
+            app:argType="string"
+            android:defaultValue="" />
+
+        <!-- ADD THIS ACTION to navigate TO the new fragment -->
+        <action
+            android:id="@+id/action_writeEntryFragment_to_viewEntriesFragment"
+            app:destination="@id/viewEntriesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/moodStatsFragment"
+        android:name="com.example.semesterproject.MoodStatsFragment"
+        android:label="Mood Stats"
+        tools:layout="@layout/fragment_mood_stats" />
+
+    <!-- ADD THIS NEW FRAGMENT DESTINATION -->
+    <!-- ADD THIS NEW FRAGMENT DESTINATION -->
+    <fragment
+        android:id="@+id/viewEntriesFragment"
+        android:name="com.example.semesterproject.ViewEntriesFragment"
+        android:label="Saved Journals"
+        tools:layout="res/layout/fragment_view_entries">
+
+
+    <!-- This action will navigate FROM the list back TO the write screen -->
+    <action
+        android:id="@+id/action_viewEntriesFragment_to_writeEntryFragment"
+        app:destination="@id/writeEntryFragment" />
+</fragment>
+
+
+    </navigation>

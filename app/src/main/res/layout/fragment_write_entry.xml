@@ -1,37 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp">
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <TextView
+            android:id="@+id/textViewDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Date: "
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingBottom="8dp" />
 
         <EditText
             android:id="@+id/editTextContent"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:hint="Write your thoughts..."
+            android:layout_height="150dp"
+            android:hint="Write your journal entry..."
             android:gravity="top"
+            android:background="@android:drawable/edit_text"
             android:padding="12dp"
             android:textSize="16sp" />
 
         <TextView
-            android:text="Select Mood"
-            android:layout_marginTop="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Mood Category"
+            android:textSize="16sp"
+            android:paddingTop="16dp"
             android:textStyle="bold" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerViewMood"
+        <Spinner
+            android:id="@+id/spinnerMoodCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginTop="8dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupSpecificMoods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp" />
+
+        <EditText
+            android:id="@+id/editTextCustomMood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Add your mood"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"
+            android:inputType="textCapSentences" />
+
 
         <Button
             android:id="@+id/buttonSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Save Entry" />
+            android:text="Save"
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/buttonShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/share_as_pdf"
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/buttonViewJournals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="View Saved Journals"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/buttonClear"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Clear"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/red"
+            app:strokeColor="@color/red"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
     </LinearLayout>
 </ScrollView>

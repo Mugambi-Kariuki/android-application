@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">semesterproject</string>
+    <string name="share_as_pdf">Share as PDF</string>
+    <string name="your_journal_entries">📓 Your Journal Entries</string>
+    <string name="back_to_main_page">Back to Main Page</string>
 </resources>

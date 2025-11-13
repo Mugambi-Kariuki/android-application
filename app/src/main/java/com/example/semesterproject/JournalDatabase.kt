@@ -1,15 +1,15 @@
 package com.example.semesterproject
 
+import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-import androidx.room.processor.Context
-
-@Database(entities = [JournalEntry::class], version = 1)
-abstract class JournalDatabase: RoomDatabase() {
+@Database(entities = [JournalEntry::class, MoodTag::class], version = 1)
+abstract class JournalDatabase : RoomDatabase() {
     abstract fun journalDao(): JournalDao
     abstract fun moodDao(): MoodDao
+
     companion object {
         @Volatile
         private var INSTANCE: JournalDatabase? = null
@@ -20,10 +20,11 @@ abstract class JournalDatabase: RoomDatabase() {
                     context.applicationContext,
                     JournalDatabase::class.java,
                     "journal_database"
-                ).build()
+                ).fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }
-            }
         }
+    }
 }
